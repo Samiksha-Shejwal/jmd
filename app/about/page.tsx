@@ -50,7 +50,7 @@ export default function AboutPage() {
         }}
       />
 
-      <section aria-labelledby="who-we-are-heading" className="bg-white py-24 sm:py-32">
+      <section aria-labelledby="who-we-are-heading" className="bg-white py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <Reveal className="lg:col-span-5">
             <SectionHeading id="who-we-are-heading" eyebrow="Who We Are" title="A Trusted Point of Contact for Property." />
@@ -69,7 +69,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="focus-heading" className="bg-white py-24 sm:py-32">
+      <section aria-labelledby="focus-heading" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading
             id="focus-heading"
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="gallery-heading" className="bg-white py-24 sm:py-32">
+      <section aria-labelledby="gallery-heading" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <h2 id="gallery-heading" className="sr-only">
             Property photography

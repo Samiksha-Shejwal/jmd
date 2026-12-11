@@ -5,6 +5,7 @@ import { EnquiryCtaSection } from '@/components/home/enquiry-cta-section'
 import { FeaturedPropertiesSection } from '@/components/home/featured-properties-section'
 import { HeroSection } from '@/components/home/hero-section'
 import { PropertyCategoriesSection } from '@/components/home/property-categories-section'
+import { PropertySearchSection } from '@/components/home/property-search-section'
 import { ServicesSection } from '@/components/home/services-section'
 import { WhyChooseSection } from '@/components/home/why-choose-section'
 import { SITE } from '@/lib/site'
@@ -41,6 +42,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <HeroSection />
+      <PropertySearchSection />
       <FeaturedPropertiesSection />
       <AboutPreviewSection />
       <PropertyCategoriesSection />

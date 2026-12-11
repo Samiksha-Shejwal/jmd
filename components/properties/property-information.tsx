@@ -43,7 +43,14 @@ export function PropertyInformation({ property }: PropertyInformationProps) {
           <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <span>{property.location}</span>
         </p>
-        <p className="mt-6 font-serif text-3xl">{formatPropertyPrice(property)}</p>
+        <p className="mt-6 font-serif text-3xl">
+          {formatPropertyPrice(property)}
+          {property.price !== null && (
+            <span className="ml-2 align-middle font-sans text-sm uppercase tracking-[0.2em] text-charcoal/60">
+              (Tentative)
+            </span>
+          )}
+        </p>
       </header>
 
       <section aria-labelledby="property-description-heading" className="space-y-4">

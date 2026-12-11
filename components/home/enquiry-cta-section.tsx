@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 export function EnquiryCtaSection() {
   return (
     <section aria-labelledby="enquiry-cta-heading" className="border-y border-line bg-white text-charcoal">
-      <Reveal className="mx-auto max-w-4xl px-5 py-24 text-center sm:py-32 lg:px-8">
+      <Reveal className="mx-auto max-w-4xl px-5 py-16 text-center sm:py-20 lg:px-8">
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-charcoal/70">Start Your Enquiry</p>
         <h2
           id="enquiry-cta-heading"

@@ -44,15 +44,16 @@ const CATEGORY_CARDS = [
 
 export function PropertyCategoriesSection() {
   return (
-    <section aria-labelledby="categories-heading" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="categories-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
+          singleLine
           id="categories-heading"
           eyebrow="Property Categories"
           title="Find the Right Property for Your Needs."
         />
 
-        <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {CATEGORY_CARDS.map((card, index) => (
             <li key={card.href} className="h-full">
               <Reveal delay={index * 90} className="h-full">

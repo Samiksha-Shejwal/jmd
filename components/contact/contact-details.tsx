@@ -34,7 +34,13 @@ export function ContactDetails({ className }: ContactDetailsProps) {
       </ul>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <a href={CALL_HREF} className={cn(siteButtonVariants({ tone: 'primary' }), 'w-full')}>
+        <a
+          href={CALL_HREF}
+          className={cn(
+            siteButtonVariants({ tone: 'primary' }),
+            'w-full border-navy bg-navy text-ivory hover:border-navy-strong hover:bg-navy-strong hover:text-ivory',
+          )}
+        >
           <Phone aria-hidden="true" />
           Call Now
         </a>
@@ -42,7 +48,10 @@ export function ContactDetails({ className }: ContactDetailsProps) {
           href={whatsappUrl(GENERAL_ENQUIRY_MESSAGE)}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(siteButtonVariants({ tone: 'outline' }), 'w-full')}
+          className={cn(
+            siteButtonVariants({ tone: 'primary' }),
+            'w-full border-whatsapp bg-whatsapp text-ivory hover:border-whatsapp-strong hover:bg-whatsapp-strong hover:text-ivory',
+          )}
         >
           <MessageCircle aria-hidden="true" />
           WhatsApp Us

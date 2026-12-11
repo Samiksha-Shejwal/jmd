@@ -10,7 +10,7 @@ export function FeaturedPropertiesSection() {
   const featuredReels = instagramReels.slice(0, 4)
 
   return (
-    <section aria-labelledby="featured-heading" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="featured-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
   <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
   <SectionHeading

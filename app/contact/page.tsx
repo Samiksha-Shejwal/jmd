@@ -22,12 +22,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       <PageHero
+        singleLine
         eyebrow="Contact Us"
         title="Let's Find the Right Property for You."
         description="Share your requirement or ask a question about our services. Our team will get back to you."
       />
 
-      <section aria-labelledby="contact-form-heading" className="bg-white pb-24 sm:pb-32">
+      <section aria-labelledby="contact-form-heading" className="bg-white pb-16 sm:pb-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="space-y-10 lg:col-span-5">
             <div>

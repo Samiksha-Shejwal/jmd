@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   description?: string
   align?: 'left' | 'center'
   tone?: 'light' | 'dark'
+  singleLine?: boolean
 }
 
 export function SectionHeading({
@@ -16,11 +17,17 @@ export function SectionHeading({
   description,
   align = 'left',
   tone = 'light',
+  singleLine = false,
 }: SectionHeadingProps) {
   const isDark = tone === 'dark'
 
   return (
-    <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
+    <div
+      className={cn(
+        singleLine ? 'max-w-none' : 'max-w-3xl',
+        align === 'center' && 'mx-auto text-center',
+      )}
+    >
       {eyebrow && (
         <p
           className={cn(
@@ -35,6 +42,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           'mt-4 font-serif text-4xl leading-[1.1] text-balance sm:text-5xl',
+          singleLine && 'md:whitespace-nowrap md:text-4xl lg:text-5xl',
           isDark ? 'text-ivory' : 'text-charcoal',
         )}
       >

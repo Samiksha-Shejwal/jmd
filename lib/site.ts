@@ -7,6 +7,9 @@ export const SITE = {
   phoneDisplay: '+91 7021163038',
   phoneNumber: '+917021163038',
   whatsappNumber: '917021163038',
+  email: 'jmd.realestateagency@gmail.com',
+  instagramUrl: 'https://www.instagram.com/jaimatadi_realestateagency/',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61569211104187',
   address:
     'The Hub Mall, Service Rd, Aarey Milk Colony, Goregaon East, Mumbai, Maharashtra 400063, India',
   postalCode: '400063',

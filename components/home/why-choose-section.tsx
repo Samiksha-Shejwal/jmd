@@ -22,16 +22,17 @@ const PRINCIPLES = [
 
 export function WhyChooseSection() {
   return (
-    <section aria-labelledby="why-choose-heading" className="bg-white py-24 text-charcoal sm:py-32">
+    <section aria-labelledby="why-choose-heading" className="bg-white py-16 text-charcoal sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
+          singleLine
           id="why-choose-heading"
           tone="light"
           eyebrow="Why Choose Us"
           title="A Transparent Approach to Property."
         />
 
-        <ol className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((principle, index) => (
             <li key={principle.title}>
               <Reveal delay={index * 100}>

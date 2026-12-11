@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 export function ContactPreviewSection() {
   return (
-    <section aria-labelledby="contact-preview-heading" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="contact-preview-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <Reveal className="space-y-10 lg:col-span-5">
           <SectionHeading

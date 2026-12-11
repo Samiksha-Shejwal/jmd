@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 export function AboutPreviewSection() {
   return (
-    <section id="about-preview" aria-labelledby="about-preview-heading" className="scroll-mt-16 bg-white pt-12 pb-24 sm:pt-16 sm:pb-32">
+    <section id="about-preview" aria-labelledby="about-preview-heading" className="scroll-mt-16 bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <Reveal className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ivory lg:col-span-6">
           <Image

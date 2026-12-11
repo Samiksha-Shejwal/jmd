@@ -33,7 +33,7 @@ const SERVICE_CARDS = [
 
 export function ServicesSection() {
   return (
-    <section aria-labelledby="services-heading" className="bg-white py-24 sm:py-32">
+    <section aria-labelledby="services-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading id="services-heading" eyebrow="Our Services" title="How Can We Help You?" />
 

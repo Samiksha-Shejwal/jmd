@@ -2,6 +2,9 @@
 
 import { useId, useState, type FormEvent } from 'react'
 import { FormFeedback, FormField, fieldErrorId } from '@/components/forms/form-field'
+import { FormLogo } from '@/components/forms/form-logo'
+import { PhoneInputGroup } from '@/components/forms/phone-field'
+import { DEFAULT_COUNTRY_CODE, withCountryCode } from '@/lib/country-codes'
 import { siteButtonVariants, siteInputClass } from '@/components/shared/button-styles'
 import {
   ENQUIRY_FAILURE_MESSAGE,
@@ -55,6 +58,7 @@ export function EnquiryForm({
   const isPropertyVariant = variant === 'property'
 
   const [values, setValues] = useState<EnquiryFormValues>(() => createInitialValues(defaultEnquiryType))
+  const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY_CODE)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState<EnquiryErrors>({})
   const [feedback, setFeedback] = useState<Feedback>(null)
@@ -70,6 +74,7 @@ export function EnquiryForm({
 
     const request: EnquiryRequest = {
       ...values,
+      phone: withCountryCode(countryCode, values.phone),
       propertyRequirement: isPropertyVariant
         ? [
             `Enquiry about ${propertyName ?? 'a property'}`,
@@ -119,6 +124,8 @@ export function EnquiryForm({
       aria-label={isPropertyVariant ? `Enquire about ${propertyName ?? 'this property'}` : 'Property enquiry'}
       className={cn('space-y-6', className)}
     >
+      <FormLogo />
+
       <div hidden aria-hidden="true">
         <label>
           Website (leave this field empty)
@@ -150,18 +157,14 @@ export function EnquiryForm({
         </FormField>
 
         <FormField id={fieldId('phone')} label="Phone Number" error={errors.phone}>
-          <input
+          <PhoneInputGroup
             id={fieldId('phone')}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            value={values.phone}
-            onChange={(event) => updateField('phone', event.target.value)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={describedBy('phone')}
-            className={siteInputClass}
+            countryCode={countryCode}
+            phone={values.phone}
+            onCountryCodeChange={setCountryCode}
+            onPhoneChange={(phone) => updateField('phone', phone)}
+            invalid={Boolean(errors.phone)}
+            describedBy={describedBy('phone')}
           />
         </FormField>
 
