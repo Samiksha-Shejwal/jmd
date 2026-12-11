@@ -5,6 +5,14 @@ export function fieldErrorId(fieldId: string): string {
   return `${fieldId}-error`
 }
 
+export function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="ml-0.5 text-destructive">
+      *
+    </span>
+  )
+}
+
 type FormFieldProps = {
   id: string
   label: string
@@ -19,7 +27,7 @@ export function FormField({ id, label, error, optional = false, className, child
     <div className={cn('flex flex-col gap-2', className)}>
       <label htmlFor={id} className="text-sm font-medium text-charcoal">
         {label}
-        {optional && <span className="font-normal text-charcoal/60"> (optional)</span>}
+        {optional ? <span className="font-normal text-charcoal/60"> (optional)</span> : <RequiredMark />}
       </label>
       {children}
       {error && (

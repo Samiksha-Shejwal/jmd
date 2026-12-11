@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { FormFeedback, FormField, fieldErrorId } from '@/components/forms/form-field'
+import { FormFeedback, FormField, RequiredMark, fieldErrorId } from '@/components/forms/form-field'
 import { FormLogo } from '@/components/forms/form-logo'
 import { PhoneInputGroup } from '@/components/forms/phone-field'
 import { DEFAULT_COUNTRY_CODE, withCountryCode } from '@/lib/country-codes'
@@ -190,7 +190,7 @@ export function LeadPopup() {
               </label>
             </div>
 
-            <FormField id={fieldId('name')} label="Name*" error={errors.fullName}>
+            <FormField id={fieldId('name')} label="Name" error={errors.fullName}>
               <input
                 id={fieldId('name')}
                 name="fullName"
@@ -205,7 +205,7 @@ export function LeadPopup() {
               />
             </FormField>
 
-            <FormField id={fieldId('phone')} label="Phone number*" error={errors.phone}>
+            <FormField id={fieldId('phone')} label="Phone number" error={errors.phone}>
               <PhoneInputGroup
                 id={fieldId('phone')}
                 countryCode={countryCode}
@@ -221,7 +221,10 @@ export function LeadPopup() {
               className="space-y-2"
               aria-describedby={errors.configuration ? configurationErrorId : undefined}
             >
-              <legend className="text-sm font-medium text-charcoal">Configuration*</legend>
+              <legend className="text-sm font-medium text-charcoal">
+                Configuration
+                <RequiredMark />
+              </legend>
               <div className="grid grid-cols-3 gap-2">
                 {CONFIGURATION_OPTIONS.map((option) => (
                   <label

@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { siteInputClass } from '@/components/shared/button-styles'
 import { COUNTRY_CODES } from '@/lib/country-codes'
 import { cn } from '@/lib/utils'
@@ -23,20 +24,31 @@ export function PhoneInputGroup({
 }: PhoneInputGroupProps) {
   return (
     <div className="flex gap-2">
-      <select
-        aria-label="Country code"
-        name="countryCode"
-        autoComplete="tel-country-code"
-        value={countryCode}
-        onChange={(event) => onCountryCodeChange(event.target.value)}
-        className={cn(siteInputClass, 'w-28 shrink-0 px-3')}
+      <div
+        className={cn(
+          siteInputClass,
+          'relative flex w-24 shrink-0 items-center justify-between gap-1 px-3 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/40',
+        )}
       >
-        {COUNTRY_CODES.map((country) => (
-          <option key={country.code} value={country.code}>
-            {country.label}
-          </option>
-        ))}
-      </select>
+        <span aria-hidden="true" className="font-medium tabular-nums">
+          {countryCode}
+        </span>
+        <ChevronDown aria-hidden="true" className="size-4 text-soft-grey" />
+        <select
+          aria-label="Country code"
+          name="countryCode"
+          autoComplete="tel-country-code"
+          value={countryCode}
+          onChange={(event) => onCountryCodeChange(event.target.value)}
+          className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+        >
+          {COUNTRY_CODES.map((country) => (
+            <option key={country.code} value={country.code}>
+              {country.label}
+            </option>
+          ))}
+        </select>
+      </div>
       <input
         id={id}
         name="phone"
