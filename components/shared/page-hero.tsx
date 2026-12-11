@@ -8,11 +8,19 @@ type PageHeroProps = {
   description?: string
   image?: { src: string; alt: string }
   children?: ReactNode
+  singleLine?: boolean
 }
 
-export function PageHero({ eyebrow, title, description, image, children }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  children,
+  singleLine = false,
+}: PageHeroProps) {
   return (
-    <section aria-labelledby="page-hero-heading" className="bg-white pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section aria-labelledby="page-hero-heading" className="bg-white pt-28 pb-12 sm:pt-32 sm:pb-16">
       <div
         className={cn(
           'mx-auto grid max-w-7xl gap-12 px-5 lg:px-8',
@@ -23,7 +31,10 @@ export function PageHero({ eyebrow, title, description, image, children }: PageH
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-charcoal/70">{eyebrow}</p>
           <h1
             id="page-hero-heading"
-            className="mt-5 font-serif text-5xl leading-[1.05] text-balance sm:text-6xl"
+            className={cn(
+              'mt-5 font-serif text-5xl leading-[1.05] text-balance sm:text-6xl',
+              singleLine && 'md:whitespace-nowrap md:text-4xl lg:text-5xl xl:text-6xl',
+            )}
           >
             {title}
           </h1>

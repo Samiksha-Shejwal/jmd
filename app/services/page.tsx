@@ -62,7 +62,7 @@ export default function ServicesPage() {
           <section
             key={service.id}
             aria-labelledby={`${service.id}-heading`}
-            className="py-20 sm:py-28"
+            className="py-16 sm:py-20"
           >
             <div
               className={cn(
