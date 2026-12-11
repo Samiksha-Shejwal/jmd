@@ -1,6 +1,7 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
 import { Logo } from '@/components/layout/logo'
+import { SocialLinks } from '@/components/layout/social-links'
 import { CALL_HREF, FOOTER_LINKS, GENERAL_ENQUIRY_MESSAGE, SITE, whatsappUrl } from '@/lib/site'
 
 export function SiteFooter() {
@@ -15,6 +16,9 @@ export function SiteFooter() {
           <p className="mt-6 text-xs uppercase tracking-[0.25em] text-charcoal/70">
             Zero Brokerage Fees, subject to applicable terms
           </p>
+          <div className="mt-6">
+            <SocialLinks />
+          </div>
         </div>
 
         <nav aria-label="Footer" className="lg:col-span-3">
@@ -48,6 +52,12 @@ export function SiteFooter() {
                 className="text-charcoal/80 transition-colors hover:text-gold"
               >
                 Chat on WhatsApp
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-charcoal/60" />
+              <a href={`mailto:${SITE.email}`} className="break-all text-charcoal/80 transition-colors hover:text-gold">
+                {SITE.email}
               </a>
             </li>
             <li className="flex gap-3">

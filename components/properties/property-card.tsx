@@ -76,7 +76,14 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
         )}
 
         <div className="mt-auto pt-6">
-          <p className="font-serif text-2xl">{formatPropertyPrice(property)}</p>
+          <p className="font-serif text-2xl">
+            {formatPropertyPrice(property)}
+            {property.price !== null && (
+              <span className="ml-2 align-middle font-sans text-xs uppercase tracking-[0.2em] text-charcoal/60">
+                (Tentative)
+              </span>
+            )}
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={detailHref} className={cn(siteButtonVariants({ tone: 'outline' }), 'px-5 py-2.5 text-sm')}>
               View Details

@@ -3,6 +3,9 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { FormFeedback, FormField, fieldErrorId } from '@/components/forms/form-field'
+import { FormLogo } from '@/components/forms/form-logo'
+import { PhoneInputGroup } from '@/components/forms/phone-field'
+import { DEFAULT_COUNTRY_CODE, withCountryCode } from '@/lib/country-codes'
 import { siteButtonVariants, siteInputClass } from '@/components/shared/button-styles'
 import {
   ENQUIRY_FAILURE_MESSAGE,
@@ -49,6 +52,7 @@ export function LeadPopup() {
 
   const [isOpen, setIsOpen] = useState(false)
   const [values, setValues] = useState<PopupValues>(INITIAL_VALUES)
+  const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY_CODE)
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState<PopupErrors>({})
   const [feedback, setFeedback] = useState<{ tone: 'success' | 'error'; message: string } | null>(null)
@@ -93,7 +97,7 @@ export function LeadPopup() {
 
     const request: EnquiryRequest = {
       fullName: values.fullName,
-      phone: values.phone,
+      phone: withCountryCode(countryCode, values.phone),
       email: '',
       enquiryType: 'general',
       propertyRequirement: buildPropertyRequirement(values.configuration, values.preferredLocation),
@@ -145,6 +149,7 @@ export function LeadPopup() {
       <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
+            <FormLogo className="mb-4" />
             <p className="text-xs font-medium uppercase tracking-[0.3em] text-charcoal/70">
               Jai Mata Di Real Estate Agency
             </p>
@@ -201,18 +206,14 @@ export function LeadPopup() {
             </FormField>
 
             <FormField id={fieldId('phone')} label="Phone number*" error={errors.phone}>
-              <input
+              <PhoneInputGroup
                 id={fieldId('phone')}
-                name="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                required
-                value={values.phone}
-                onChange={(event) => updateField('phone', event.target.value)}
-                aria-invalid={Boolean(errors.phone)}
-                aria-describedby={errors.phone ? fieldErrorId(fieldId('phone')) : undefined}
-                className={siteInputClass}
+                countryCode={countryCode}
+                phone={values.phone}
+                onCountryCodeChange={setCountryCode}
+                onPhoneChange={(phone) => updateField('phone', phone)}
+                invalid={Boolean(errors.phone)}
+                describedBy={errors.phone ? fieldErrorId(fieldId('phone')) : undefined}
               />
             </FormField>
 
