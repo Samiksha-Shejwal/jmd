@@ -68,10 +68,26 @@ export function SiteFooter() {
         </div>
       </div>
 
+      <section aria-labelledby="footer-disclaimer" className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 lg:px-8">
+          <h2 id="footer-disclaimer" className="text-xs uppercase tracking-[0.25em] text-charcoal/70">
+            Disclaimer
+          </h2>
+          <p className="max-w-5xl text-sm leading-relaxed text-charcoal/70 text-pretty">
+            All property information displayed on this website is for general informational purposes only. Property
+            details, prices, images, availability and specifications are subject to change and should be independently
+            verified before making any decision. Images may be representative or illustrative. Jai Mata Di Real Estate
+            Agency does not guarantee the accuracy or completeness of third-party property information. Buyers and
+            investors are advised to conduct their own due diligence and verify all applicable legal and regulatory
+            documentation, including RERA registration wherever applicable.
+          </p>
+        </div>
+      </section>
+
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-charcoal/60 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p>
-            &copy; {currentYear} {SITE.name}. All rights reserved.
+            &copy; {currentYear} Jai Mata Di Real Estate Agency. All Rights Reserved
           </p>
           <p>Brokerage terms apply as confirmed by the agency.</p>
         </div>
