@@ -44,6 +44,12 @@
   --color-gold-bright: #f6d98b;
   --color-soft-grey: #777777;
   --color-line: #eae6df;
+  --color-navy: #1e3a8a;
+  --color-navy-strong: #172e6e;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-strong: #116633;
+  --color-golden: #f2b705;
+  --color-golden-strong: #d9a204;
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);

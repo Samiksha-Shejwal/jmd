@@ -67,6 +67,8 @@ export function SiteHeader() {
             className={cn(
               siteButtonVariants({ tone: isOverHero ? 'light' : 'primary' }),
               'px-4 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm',
+              !isOverHero &&
+                'border-golden bg-golden text-charcoal hover:border-golden-strong hover:bg-golden-strong hover:text-charcoal',
             )}
           >
             Enquire Now
